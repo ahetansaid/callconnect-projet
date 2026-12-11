@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
+  <ellipse cx="321" cy="346" rx="255" ry="25" fill="#080F15" opacity=".58"/>
+  <path d="M51 326h538v27H51z" fill="#263640"/>
+  <path d="M97 340h438" stroke="#E8E2D6" stroke-dasharray="34 26" stroke-width="5" opacity=".78"/>
+  <path d="M123 190h267v133H123z" fill="#E9E1D2"/>
+  <path d="M132 202h248v104H132z" stroke="#C8BFAF" stroke-width="3"/>
+  <path d="M123 190h267v18H123z" fill="#F4EFE6"/>
+  <path d="M390 236h96l50 59v28H390z" fill="#E8590C"/>
+  <path d="M414 247h61l32 40h-93z" fill="#9CC1C7"/>
+  <path d="M398 239h8v82h-8z" fill="#BD4305"/>
+  <path d="M390 313h146v13H390z" fill="#1C2831"/>
+  <path d="M505 299h23v10h-23z" fill="#F5C45A"/>
+  <path d="M81 316h505v15H81z" fill="#17232C"/>
+  <path d="M159 320a29 29 0 1 0 58 0 29 29 0 0 0-58 0Zm260 0a29 29 0 1 0 58 0 29 29 0 0 0-58 0Z" fill="#10171C"/>
+  <path d="M171 320a17 17 0 1 0 34 0 17 17 0 0 0-34 0Zm260 0a17 17 0 1 0 34 0 17 17 0 0 0-34 0Z" fill="#899397"/>
+  <path d="M183 320a5 5 0 1 0 10 0 5 5 0 0 0-10 0Zm260 0a5 5 0 1 0 10 0 5 5 0 0 0-10 0Z" fill="#D9D4CA"/>
+  <path d="M106 334h35m342 0h44" stroke="#F2EFE8" stroke-linecap="round" stroke-width="4"/>
+  <path d="M521 291h18" stroke="#FFCF72" stroke-linecap="round" stroke-width="6"/>
+  <path d="M492 294h10" stroke="#F6F2E9" stroke-linecap="round" stroke-width="5"/>
+  <path d="M254 239h115" stroke="#D3CABC" stroke-width="2"/>
+  <path d="M254 250h115" stroke="#D3CABC" stroke-width="2"/>
+  <text x="255" y="282" fill="#14202B" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">TURBO</text>
+  <path d="m86 155 17-28m58-8 12-22m325 69 14-24" stroke="#E8590C" stroke-linecap="round" stroke-width="4" opacity=".7"/>
+</svg>
