@@ -1,0 +1,20 @@
+/* Quatre étapes reliées par un marquage de route en pointillés. */
+.process-list { position: relative; display: grid; gap: var(--space-4); margin: 0; list-style: none; }
+.process-list::before { position: absolute; top: 1.5rem; bottom: 1.5rem; left: 1.375rem; border-left: 3px dashed var(--road); content: ""; }
+.process-list li { position: relative; display: grid; grid-template-columns: 2.75rem 1fr; gap: .25rem var(--space-2); }
+.process-list__step {
+  display: grid; width: 2.75rem; height: 2.75rem; place-items: center; grid-row: span 2;
+  border-radius: 50%;
+  color: var(--on-ink); background: var(--road);
+  font-family: var(--display); font-size: 1.25rem; font-weight: 700;
+}
+.process-list h3 { align-self: center; }
+.process-list p { grid-column: 2; color: var(--muted); }
+
+@media (min-width: 1024px) {
+  .process-list { grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+  .process-list::before { top: 1.375rem; right: 12%; bottom: auto; left: 2.75rem; border-left: 0; border-top: 3px dashed var(--road); }
+  .process-list li { grid-template-columns: 1fr; gap: var(--space-2); }
+  .process-list__step { grid-row: auto; }
+  .process-list p { grid-column: 1; }
+}

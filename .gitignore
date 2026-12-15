@@ -1,3 +1,6 @@
 .vercel
 node_modules/
 dist/
+
+# Documents du test (contiennent des coordonnées personnelles)
+*.docx

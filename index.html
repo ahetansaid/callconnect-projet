@@ -3,256 +3,292 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transport de marchandises au Bénin, devis | Turbo Transport</title>
+    <meta name="description" content="Transport de marchandises par camion depuis Cotonou vers tout le Bénin, le Togo, le Nigeria et le Niger. Estimez votre trajet et demandez un devis." />
     <meta name="theme-color" content="#14202b" />
-    <meta
-      name="description"
-      content="Transport de marchandises au Bénin et dans la sous-région. Estimez votre trajet depuis Cotonou et demandez un devis."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_BJ" />
-    <meta property="og:title" content="Turbo Transport — Marchandises au Bénin" />
-    <meta
-      property="og:description"
-      content="Transport routier au Bénin et dans la sous-région. Estimez votre trajet et préparez votre demande de devis."
-    />
-    <meta property="og:url" content="https://turbo-transport-ten.vercel.app/" />
-    <meta property="og:image" content="https://turbo-transport-ten.vercel.app/images/truck-social.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Turbo Transport — Marchandises au Bénin" />
-    <meta
-      name="twitter:description"
-      content="Transport routier au Bénin et dans la sous-région. Estimez votre trajet et demandez un devis."
-    />
-    <meta name="twitter:image" content="https://turbo-transport-ten.vercel.app/images/truck-social.jpg" />
     <link rel="canonical" href="https://turbo-transport-ten.vercel.app/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/images/truck-africa.webp" as="image" type="image/webp" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <title>Turbo Transport — Marchandises au Bénin</title>
+    <link rel="preload" href="/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Turbo Transport" />
+    <meta property="og:title" content="Turbo Transport · Transport de marchandises au Bénin" />
+    <meta property="og:description" content="Du fourgon de 1,5 t à la semi-remorque de 30 t, au départ de Cotonou. Estimez votre trajet et demandez un devis." />
+    <meta property="og:url" content="https://turbo-transport-ten.vercel.app/" />
+    <meta property="og:image" content="https://turbo-transport-ten.vercel.app/images/og-turbo-transport.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Turbo Transport : transport de marchandises au départ de Cotonou" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Turbo Transport · Transport de marchandises au Bénin" />
+    <meta name="twitter:description" content="Du fourgon de 1,5 t à la semi-remorque de 30 t, au départ de Cotonou. Estimez votre trajet et demandez un devis." />
+    <meta name="twitter:image" content="https://turbo-transport-ten.vercel.app/images/og-turbo-transport.png" />
+    {{ structuredData }}
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
+
     <header class="site-header" id="top">
-      <a class="brand" href="#accueil" aria-label="Turbo Transport, accueil">
-        <span class="brand__mark" aria-hidden="true">T</span>
-        <span class="brand__name"><span data-company-first>Turbo</span><span class="brand__light" data-company-last>Transport</span></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-        <span class="visually-hidden">Ouvrir le menu</span>
-        <span aria-hidden="true"></span><span aria-hidden="true"></span>
-      </button>
-      <nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
-        <a href="#services">Services</a>
-        <a href="#simulateur">Simulateur</a>
-        <a href="#flotte">Flotte</a>
-        <a href="#zones">Zones</a>
-        <a href="#faq">FAQ</a>
-        <a class="button button--small" href="#contact">Demander un devis</a>
-      </nav>
+      <div class="site-header__inner">
+        <a class="brand" href="#accueil">
+          <span class="brand__mark" aria-hidden="true">T</span>
+          <span class="brand__name">Turbo<span class="brand__light">Transport</span></span>
+          <span class="visually-hidden"> – retour à l’accueil</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="menu-toggle__label">Menu</span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#simulateur">Simulateur</a></li>
+            <li><a href="#flotte">Flotte</a></li>
+            <li><a href="#zones">Zones</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+          <a class="button button--small" href="#contact">Demander un devis</a>
+        </nav>
+      </div>
     </header>
 
-    <main id="contenu">
-      <section class="hero section-dark" id="accueil" aria-labelledby="hero-title">
-        <div class="hero__visual" id="hero-visual">
-          <img class="hero__photo" src="/images/truck-africa.webp" width="1600" height="1067" alt="Camion de marchandises sur un axe routier africain" fetchpriority="high" />
-          <div class="hero-scene-host" aria-hidden="true">
-            <img class="hero__truck-fallback" src="/truck.svg" width="640" height="420" alt="" />
-          </div>
-        </div>
+    <main id="contenu" tabindex="-1">
+      <section class="hero" id="accueil" aria-labelledby="hero-title">
         <div class="hero__inner container">
           <div class="hero__content">
-            <p class="eyebrow"><span class="eyebrow__rule"></span>Transport routier · Cotonou, Bénin</p>
-            <h1 id="hero-title">Vos marchandises avancent. <span>Nous suivons la route.</span></h1>
-            <p class="hero__copy">
-              Du quai de chargement à la livraison, nous organisons vos trajets au Bénin et vers les pays voisins.
-            </p>
+            <h1 id="hero-title">Vos marchandises, de Cotonou à Malanville <span>et jusqu’à Niamey.</span></h1>
+            <p class="hero__copy">Du fourgon de 1,5&nbsp;t à la semi-remorque de 30&nbsp;t&nbsp;: nous enlevons, suivons et livrons vos marchandises au Bénin, au Togo, au Nigeria, au Niger et au Burkina Faso.</p>
             <div class="hero__actions">
-              <a class="button" href="#contact">Obtenir mon devis <span aria-hidden="true">↗</span></a>
-              <a class="text-link text-link--light" href="#simulateur">Estimer un trajet <span aria-hidden="true">↓</span></a>
+              <a class="button button--next" href="#contact">Obtenir mon devis</a>
+              <a class="button button--ghost" href="#simulateur">Simuler un trajet</a>
             </div>
-            <p class="hero__note">Enlèvement planifié · Suivi par téléphone · Bon de livraison</p>
+            <ul class="hero__proofs">
+              <li>Enlèvement sur créneau confirmé</li>
+              <li>Point de passage par téléphone</li>
+              <li>Bon de livraison signé</li>
+            </ul>
           </div>
-          <a class="hero__scroll" href="#chiffres">Défiler <span aria-hidden="true">↓</span></a>
+          <div class="hero__visual">
+            <div class="hero-scene-host" aria-hidden="true">
+              <img class="hero__truck-fallback" src="/truck.svg" width="640" height="420" alt="" fetchpriority="high" />
+            </div>
+            {{ heroQuote }}
+          </div>
         </div>
       </section>
 
-      <section class="stats" id="chiffres" aria-label="Turbo Transport en quelques chiffres">
-        <div class="stats__inner container" id="stats-list"></div>
+      <section class="stats" id="chiffres" aria-labelledby="stats-title">
+        <h2 class="visually-hidden" id="stats-title">Turbo Transport en chiffres</h2>
+        <dl class="stats__list container">{{ stats }}
+        </dl>
       </section>
 
-      <section class="section section-sand" id="services" aria-labelledby="services-title">
+      <section class="section section--sand" id="services" aria-labelledby="services-title">
         <div class="container">
           <div class="section-heading">
-            <p class="eyebrow eyebrow--dark">Nos métiers</p>
-            <h2 id="services-title">Du chargement à la livraison.</h2>
-            <p>Un interlocuteur pour préparer le véhicule, le trajet et les documents de transport.</p>
+            <h2 id="services-title">Cinq façons de faire partir une marchandise.</h2>
+            <p>Un seul interlocuteur prépare le véhicule, l’itinéraire et les documents de transport.</p>
           </div>
-          <div class="services-list" id="services-list"></div>
+          <div class="services-list">{{ services }}
+          </div>
         </div>
       </section>
 
-      <section class="section section-ink" id="simulateur" aria-labelledby="simulator-title">
+      <section class="section section--ink" id="simulateur" aria-labelledby="simulator-title">
         <div class="container">
           <div class="section-heading section-heading--light">
-            <p class="eyebrow">Préparer le trajet</p>
-            <h2 id="simulator-title">Quel budget prévoir ?</h2>
-            <p>Une première estimation selon la distance, le tonnage et le véhicule. Le devis confirme le prix.</p>
+            <h2 id="simulator-title">Quel budget prévoir&nbsp;?</h2>
+            <p>Une première estimation selon la distance, le tonnage, la marchandise et le véhicule. Le devis confirme le prix.</p>
           </div>
           <div class="simulator">
-            <form class="simulator-form" id="simulator-form">
+            <form class="simulator-form" id="simulator-form" novalidate aria-describedby="simulator-required">
+              <p class="form-hint" id="simulator-required">Tous les champs sont obligatoires, sauf les options.</p>
               <div class="route-fields">
-                <label class="field">
-                  <span>Départ</span>
-                  <select name="origin" id="origin" required></select>
-                </label>
-                <button class="swap-button" type="button" id="swap-route" aria-label="Inverser le départ et l'arrivée">↕</button>
-                <label class="field">
-                  <span>Arrivée</span>
-                  <select name="destination" id="destination" required></select>
-                </label>
+                <div class="field">
+                  <label for="origin">Ville de départ</label>
+                  <select name="origin" id="origin" aria-describedby="route-error">{{ originOptions }}</select>
+                </div>
+                <button class="swap-button" type="button" id="swap-route">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4v14m0 0-3-3m3 3 3-3M17 20V6m0 0-3 3m3-3 3 3"/></svg>
+                  <span class="visually-hidden">Inverser le départ et l’arrivée</span>
+                </button>
+                <div class="field">
+                  <label for="destination">Ville d’arrivée</label>
+                  <select name="destination" id="destination" aria-describedby="route-error">{{ destinationOptions }}</select>
+                </div>
               </div>
-              <p class="field-error" id="route-error" aria-live="polite"></p>
+              <p class="field-error" id="route-error"></p>
+
               <div class="field-grid">
-                <label class="field">
-                  <span>Poids de la marchandise</span>
-                  <span class="input-suffix"><input name="weight" id="weight" type="number" min="0.5" max="90" step="0.5" placeholder="Ex. 7,5" required /><span>tonnes</span></span>
-                  <small class="field-error" id="weight-error"></small>
-                </label>
-                <label class="field">
-                  <span>Véhicule</span>
-                  <select name="vehicle" id="vehicle"></select>
-                  <small class="field-error" id="vehicle-error"></small>
-                </label>
+                <div class="field">
+                  <label for="weight">Poids de la marchandise <span class="field-unit">(en tonnes)</span></label>
+                  <span class="input-suffix">
+                    <input name="weight" id="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="Exemple : 7,5" aria-describedby="weight-help weight-error" />
+                    <span aria-hidden="true">t</span>
+                  </span>
+                  <small class="field-help" id="weight-help">Jusqu’à 90&nbsp;t. Au-delà, devis spécifique.</small>
+                  <p class="field-error" id="weight-error"></p>
+                </div>
+                <div class="field">
+                  <label for="vehicle">Véhicule</label>
+                  <select name="vehicle" id="vehicle" aria-describedby="vehicle-error">{{ vehicleOptions }}</select>
+                  <p class="field-error" id="vehicle-error"></p>
+                </div>
               </div>
-              <fieldset class="field">
+
+              <fieldset class="field" aria-describedby="goods-error">
                 <legend>Nature de la marchandise</legend>
-                <div class="choice-list" id="goods-options"></div>
-                <small class="field-error" id="goods-error"></small>
+                <div class="choice-list">{{ goodsOptions }}
+                </div>
+                <p class="field-error" id="goods-error"></p>
               </fieldset>
+
               <fieldset class="field">
-                <legend>Options du transport</legend>
-                <div class="option-list" id="service-options"></div>
+                <legend>Options <span class="field-unit">(facultatives)</span></legend>
+                <div class="option-list">{{ serviceOptions }}
+                </div>
               </fieldset>
-              <button class="button button--wide" type="submit">Estimer mon trajet <span aria-hidden="true">→</span></button>
+
+              <button class="button button--wide button--next" type="submit">Estimer mon trajet</button>
             </form>
-            <div class="estimate-card" id="estimate" aria-live="polite" aria-atomic="true">
-              <p class="estimate-card__label">Votre estimation</p>
-              <div class="estimate-card__empty" id="estimate-empty">
-                <span class="route-icon" aria-hidden="true">↗</span>
-                <h3>Votre trajet, en quelques chiffres.</h3>
-                <p>Renseignez les villes et le tonnage pour afficher le détail de l’estimation.</p>
+
+            <div class="estimate-card" id="estimate" tabindex="-1">
+              <div aria-live="polite" aria-atomic="true" id="estimate-live">
+                <div class="estimate-card__empty" id="estimate-empty">
+                  <p class="estimate-card__label">Votre estimation</p>
+                  <p class="estimate-card__empty-title">Le prix, la distance et le délai s’affichent ici.</p>
+                  <p>Choisissez les villes et le tonnage, puis lancez l’estimation. Le détail du calcul est donné ligne par ligne.</p>
+                </div>
+                <div class="estimate-card__result" id="estimate-result" hidden></div>
               </div>
-              <div class="estimate-card__result" id="estimate-result" hidden></div>
             </div>
           </div>
-          <p class="estimate-disclaimer">Estimation indicative, hors contraintes de chargement particulières et variations de route. Le tarif définitif est confirmé après échange avec notre équipe.</p>
+          <p class="estimate-disclaimer">Estimation indicative, calculée sur des distances routières approximatives. Le tarif définitif est confirmé par devis, selon le chargement, l’accès et l’état de la route.</p>
         </div>
       </section>
 
-      <section class="section section-sand" id="flotte" aria-labelledby="fleet-title">
+      <section class="section section--sand" id="flotte" aria-labelledby="fleet-title">
         <div class="container">
           <div class="section-heading">
-            <p class="eyebrow eyebrow--dark">Les bons moyens</p>
-            <h2 id="fleet-title">Un véhicule adapté à votre chargement.</h2>
-            <p>La charge utile et le type de caisse déterminent le véhicule à prévoir.</p>
+            <h2 id="fleet-title">Le véhicule se choisit au tonnage.</h2>
+            <p>Charge utile, volume et type de caisse&nbsp;: au-delà de la charge d’un véhicule, plusieurs camions partent ensemble.</p>
           </div>
-          <div class="fleet-list" id="fleet-list"></div>
+          <div class="fleet-wrap">{{ fleet }}
+          </div>
         </div>
       </section>
 
-      <section class="section section-road" id="methode" aria-labelledby="process-title">
+      <section class="section section--stone" id="methode" aria-labelledby="process-title">
         <div class="container">
           <div class="section-heading">
-            <p class="eyebrow eyebrow--dark">Du départ à l’arrivée</p>
-            <h2 id="process-title">Chaque étape est préparée.</h2>
+            <h2 id="process-title">Quatre étapes, un bon de livraison.</h2>
           </div>
           <ol class="process-list">
-            <li><span>01</span><h3>Votre demande</h3><p>Vous indiquez les adresses, le tonnage, la marchandise et les contraintes de manutention.</p></li>
-            <li><span>02</span><h3>Le chargement</h3><p>Nous confirmons le véhicule, le créneau d’enlèvement et les documents à remettre au chauffeur.</p></li>
-            <li><span>03</span><h3>Le suivi</h3><p>Le point de passage est communiqué pendant le trajet. Pour le transit, les formalités sont vérifiées avant le départ.</p></li>
-            <li><span>04</span><h3>La livraison</h3><p>La réception est confirmée avec le bon de livraison signé par le destinataire.</p></li>
+            <li><span class="process-list__step" aria-hidden="true">01</span><h3>La demande</h3><p>Vous indiquez les adresses, le tonnage, la marchandise et les contraintes de manutention.</p></li>
+            <li><span class="process-list__step" aria-hidden="true">02</span><h3>L’enlèvement</h3><p>Nous confirmons le véhicule, le créneau et les documents à remettre au chauffeur.</p></li>
+            <li><span class="process-list__step" aria-hidden="true">03</span><h3>Le suivi</h3><p>Un point de passage vous est communiqué en route. Pour le transit, les formalités sont vérifiées avant le départ.</p></li>
+            <li><span class="process-list__step" aria-hidden="true">04</span><h3>La livraison</h3><p>Le destinataire signe le bon de livraison&nbsp;; vous recevez sa copie le jour même.</p></li>
           </ol>
         </div>
       </section>
 
-      <section class="section section-sand testimonials" id="temoignages" aria-labelledby="testimonials-title">
+      <section class="section section--sand" id="zones" aria-labelledby="zones-title">
+        <div class="container zones-layout">
+          <div class="zones-text">
+            <h2 id="zones-title">Du port de Cotonou au fleuve Niger.</h2>
+            <p>Les départs partent de Cotonou. Distances routières indicatives depuis notre base&nbsp;:</p>
+            <ul class="city-list" aria-label="Villes desservies au Bénin">{{ cityList }}
+            </ul>
+            <h3 class="corridor-title">Corridors sous-régionaux</h3>
+            <ul class="corridor-list">{{ corridorList }}
+            </ul>
+          </div>
+          <figure class="map-card">
+            {{ zonesMap }}
+            <figcaption>Axes routiers schématiques ; pointillés&nbsp;: corridors hors Bénin. Frontières&nbsp;: geoBoundaries et Natural Earth (domaine public).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section--stone" id="avis" aria-labelledby="testimonials-title">
         <div class="container">
           <div class="section-heading">
-            <p class="eyebrow eyebrow--dark">Retours de terrain</p>
-            <h2 id="testimonials-title">Un trajet bien préparé se voit à l’arrivée.</h2>
-            <p class="sample-note">Exemples fictifs de mise en page, à remplacer avant publication.</p>
+            <h2 id="testimonials-title">Ce que retiennent nos clients.</h2>
+            <p class="sample-note">Témoignages d’exemple, à remplacer par de vrais avis avant publication.</p>
           </div>
-          <div class="testimonials-list" id="testimonials-list"></div>
+          <div class="testimonials-list">{{ testimonials }}
+          </div>
         </div>
       </section>
 
-      <section class="section section-sand" id="zones" aria-labelledby="zones-title">
-        <div class="container zones-layout">
-          <div>
-            <p class="eyebrow eyebrow--dark">Nos axes</p>
-            <h2 id="zones-title">Du littoral aux villes de l’intérieur.</h2>
-            <p>Les départs sont organisés depuis Cotonou, avec des liaisons régulières et des itinéraires préparés selon la marchandise.</p>
-            <ul class="city-list" id="city-list"></ul>
-          </div>
-          <div class="map-card">
-            <svg class="benin-map" viewBox="0 0 360 460" role="img" aria-labelledby="map-title map-desc">
-              <title id="map-title">Carte schématique des axes de transport au Bénin</title>
-              <desc id="map-desc">Un itinéraire relie Cotonou aux principales villes du Bénin, de Porto-Novo à Malanville.</desc>
-              <path class="map-shape" d="M142 24 231 35 238 95 226 153 240 209 220 272 211 336 190 421 133 430 125 367 111 314 123 260 111 208 127 151 117 91Z"/>
-              <path class="map-route" d="m157 378 9-45-21-46 22-53-5-53 35-75"/>
-              <circle cx="157" cy="378" r="7"/><circle cx="166" cy="333" r="5"/><circle cx="145" cy="287" r="5"/><circle cx="167" cy="234" r="5"/><circle cx="162" cy="181" r="5"/><circle cx="197" cy="106" r="5"/>
-              <text x="169" y="382">Cotonou</text><text x="178" y="230">Bohicon</text><text x="208" y="101">Parakou</text>
-              <path class="map-coast" d="M22 386h105"/>
-            </svg>
-            <p class="map-caption"><span></span> Axes au départ de Cotonou · tracé indicatif</p>
-          </div>
-        </div>
-        <div class="container corridor-strip">
-          <span>Corridors sous-régionaux</span><strong>Lomé</strong><i></i><strong>Lagos</strong><i></i><strong>Niamey</strong><i></i><strong>Ouagadougou</strong>
-        </div>
-      </section>
-
-      <section class="section section-ink" id="faq" aria-labelledby="faq-title">
+      <section class="section section--ink" id="faq" aria-labelledby="faq-title">
         <div class="container faq-layout">
           <div class="section-heading section-heading--light">
-            <p class="eyebrow">Avant le départ</p>
-            <h2 id="faq-title">Questions de transport.</h2>
-            <p>Les détails du trajet se confirment avec le devis et les caractéristiques du chargement.</p>
+            <h2 id="faq-title">Avant de charger.</h2>
+            <p>Une autre question&nbsp;? Appelez-nous au <a class="inline-link" href="{{ telHref }}">{{ phone }}</a>.</p>
           </div>
-          <div class="faq-list" id="faq-list"></div>
+          <div class="faq-list">{{ faq }}
+          </div>
         </div>
       </section>
 
-      <section class="section section-sand" id="contact" aria-labelledby="contact-title">
+      <section class="section section--sand" id="contact" aria-labelledby="contact-title">
         <div class="container contact-layout">
           <div class="contact-info">
-            <p class="eyebrow eyebrow--dark">Parlons du trajet</p>
             <h2 id="contact-title">Préparons votre devis.</h2>
-            <p>Indiquez les villes, le poids et la date souhaitée. Nous vous recontactons pour préciser le chargement.</p>
-            <a class="contact-phone" id="contact-phone" href="#contact"></a>
-            <p class="contact-address" id="contact-address"></p>
+            <p>Indiquez les villes, le poids et la date souhaitée. Nous vous rappelons pour préciser le chargement.</p>
+            <a class="contact-phone" href="{{ telHref }}"><span class="visually-hidden">Appeler le </span>{{ phone }}</a>
+            <address class="contact-address">{{ address }}</address>
+            <p class="contact-hours">{{ hours }}</p>
             <div class="contact-actions">
-              <a class="button" id="whatsapp-link" href="#contact">Écrire sur WhatsApp ↗</a>
-              <span id="business-hours"></span>
+              <a class="button button--whatsapp" href="{{ whatsappHref }}" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp<span class="visually-hidden"> (nouvelle fenêtre)</span></a>
+              <a class="button button--outline" href="{{ telHref }}">Appeler</a>
             </div>
           </div>
-          <form class="contact-form" id="contact-form" novalidate>
-            <label class="field"><span>Votre nom</span><input name="name" autocomplete="name" required minlength="2" /><small class="field-error"></small></label>
-            <div class="field-grid">
-              <label class="field"><span>Téléphone</span><input name="phone" type="tel" autocomplete="tel" required /><small class="field-error"></small></label>
-              <label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required /><small class="field-error"></small></label>
+
+          <form class="contact-form" id="contact-form" novalidate aria-describedby="contact-required">
+            <p class="form-hint" id="contact-required">Les champs marqués «&nbsp;obligatoire&nbsp;» doivent être remplis.</p>
+            <div class="form-summary" id="contact-summary" role="alert" tabindex="-1" hidden></div>
+            <div class="field">
+              <label for="contact-name">Votre nom <span class="required">obligatoire</span></label>
+              <input id="contact-name" name="name" autocomplete="name" aria-describedby="contact-name-error" />
+              <p class="field-error" id="contact-name-error"></p>
             </div>
-            <label class="field"><span>Votre demande</span><textarea name="message" rows="5" minlength="10" required placeholder="Trajet, tonnage, type de marchandise, date souhaitée…"></textarea><small class="field-error"></small></label>
-            <label class="honeypot" aria-hidden="true">Ne pas remplir<input name="website" tabindex="-1" autocomplete="off" /></label>
-            <div class="form-footer"><button class="button" type="submit">Préparer ma demande <span aria-hidden="true">→</span></button><p id="form-status" role="status" aria-live="polite"></p></div>
-            <p class="form-note">Votre messagerie s’ouvrira avec les informations saisies. Aucun envoi automatique ni stockage côté serveur.</p>
+            <div class="field-grid">
+              <div class="field">
+                <label for="contact-phone">Téléphone <span class="required">obligatoire</span></label>
+                <input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="+229 01 00 00 00 00" aria-describedby="contact-phone-error" />
+                <p class="field-error" id="contact-phone-error"></p>
+              </div>
+              <div class="field">
+                <label for="contact-email">E-mail <span class="required" data-email-required>obligatoire</span></label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" aria-describedby="contact-email-error" />
+                <p class="field-error" id="contact-email-error"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="contact-message">Votre demande <span class="required">obligatoire</span></label>
+              <textarea id="contact-message" name="message" rows="6" placeholder="Trajet, tonnage, type de marchandise, date souhaitée…" aria-describedby="contact-message-help contact-message-error"></textarea>
+              <small class="field-help" id="contact-message-help">10 caractères minimum. Une simulation faite plus haut est ajoutée ici.</small>
+              <p class="field-error" id="contact-message-error"></p>
+            </div>
+            <fieldset class="field channel-field">
+              <legend>Envoyer ma demande par</legend>
+              <div class="choice-list choice-list--light">
+                <label class="choice"><input type="radio" name="channel" value="email" checked /><span>E-mail</span></label>
+                <label class="choice"><input type="radio" name="channel" value="whatsapp" /><span>WhatsApp</span></label>
+              </div>
+            </fieldset>
+            <div class="honeypot" aria-hidden="true">
+              <label for="contact-website">Ne pas remplir ce champ</label>
+              <input id="contact-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="form-footer">
+              <button class="button button--next" type="submit">Préparer ma demande</button>
+            </div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <p class="form-note">Votre messagerie ou WhatsApp s’ouvre avec le message prêt à envoyer. Rien n’est stocké sur ce site.</p>
           </form>
         </div>
       </section>
@@ -260,13 +296,37 @@
 
     <footer class="site-footer">
       <div class="container footer-main">
-        <a class="brand brand--footer" href="#top"><span class="brand__mark" aria-hidden="true">T</span><span class="brand__name"><span data-company-first>Turbo</span><span class="brand__light" data-company-last>Transport</span></span></a>
-        <p>Le tonnage, le trajet et le bon de livraison. C’est là que tout commence.</p>
-        <a href="#top">Retour en haut ↑</a>
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <span class="brand__mark" aria-hidden="true">T</span>
+            <span class="brand__name">Turbo<span class="brand__light">Transport</span></span>
+            <span class="visually-hidden"> – haut de page</span>
+          </a>
+          <p>Transport routier de marchandises au départ de Cotonou, depuis {{ foundingYear }}.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Plan du site">
+          <h2>Le site</h2>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#simulateur">Simulateur de trajet</a></li>
+            <li><a href="#flotte">Flotte</a></li>
+            <li><a href="#zones">Zones desservies</a></li>
+            <li><a href="#faq">Questions fréquentes</a></li>
+          </ul>
+        </nav>
+        <div class="footer-contact">
+          <h2>Nous joindre</h2>
+          <p><a href="{{ telHref }}">{{ phone }}</a><br /><a href="{{ mailHref }}">{{ email }}</a></p>
+          <p>{{ address }}</p>
+        </div>
       </div>
-      <div class="container footer-bottom"><span>© <span id="year"></span> <span id="footer-company"></span> · Informations fictives à remplacer avant exploitation.</span><a id="footer-email" href="#contact">Nous contacter</a></div>
+      <div class="container footer-bottom">
+        <p>© {{ year }} {{ companyName }}. Site de démonstration&nbsp;: coordonnées, chiffres et avis fictifs.</p>
+        <p>Mentions légales et RCCM à compléter avant mise en service.</p>
+      </div>
     </footer>
-    <a class="mobile-quote" href="#contact">Demander un devis <span aria-hidden="true">↗</span></a>
+
+    <a class="mobile-quote" href="#contact">Demander un devis</a>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

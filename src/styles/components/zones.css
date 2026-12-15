@@ -1,0 +1,37 @@
+.zones-layout { display: grid; gap: var(--space-5); align-items: start; }
+.zones-text { display: grid; gap: var(--space-2); }
+.zones-text > p:not(.eyebrow) { color: var(--muted); }
+.city-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .5rem; margin: var(--space-1) 0 0; list-style: none; }
+.city-list li { display: flex; justify-content: space-between; gap: .5rem; border-bottom: 1px solid var(--line); padding: .5rem 0; }
+.city-list small { color: var(--muted); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.corridor-title { margin-top: var(--space-3); }
+.corridor-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .75rem; margin: 0; list-style: none; }
+.corridor-list li { display: grid; grid-template-columns: auto 1fr; gap: 0 .625rem; padding-block: .25rem; }
+.corridor-list li::before { grid-row: span 2; width: 1.25rem; height: 1.25rem; margin-top: .3rem; color: var(--signal-text); content: ""; background: currentColor; -webkit-mask: var(--icon-pin) center / contain no-repeat; mask: var(--icon-pin) center / contain no-repeat; }
+.corridor-list strong { font-family: var(--display); font-size: 1.375rem; line-height: 1.2; }
+.corridor-list span { color: var(--muted); font-size: .9375rem; }
+
+.map-card { border-radius: var(--radius-card); padding: var(--space-3); background: var(--paper); box-shadow: var(--shadow); }
+.map-card figcaption { margin-top: var(--space-2); color: var(--muted); font-size: .9375rem; text-align: center; }
+.zones-map { width: 100%; max-width: 30rem; margin-inline: auto; border-radius: var(--radius-control); overflow: hidden; }
+/* Couches : mer, pays voisins, départements du Bénin, frontière, fleuve Niger. */
+.map-sea { fill: #dce8ea; }
+.map-neighbour { fill: #ece7dc; stroke: #b9b0a1; stroke-width: .8; stroke-linejoin: round; }
+.map-department { fill: #f7f1e4; stroke: #c9bfae; stroke-width: .7; stroke-linejoin: round; transition: fill var(--duration) ease; }
+.map-department:hover { fill: #fbe3d1; }
+.map-border { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.map-river { fill: none; stroke: #6f9fb0; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.map-area { fill: #7a7266; font-family: var(--text); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.map-area--home { fill: var(--road); font-size: 13px; letter-spacing: .3em; }
+.zones-map .map-road { fill: none; stroke: var(--signal); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.zones-map .map-corridor { fill: none; stroke: var(--signal-text); stroke-width: 1.8; stroke-dasharray: 4 4; }
+.zones-map .map-city circle { fill: var(--road); stroke: #fff; stroke-width: 1.8; }
+.zones-map .map-city--foreign circle { fill: #fff; stroke: var(--signal-text); stroke-width: 2.2; }
+.zones-map .map-city--hub circle { fill: var(--signal); stroke: var(--ink); stroke-width: 2; }
+.zones-map .map-city text { fill: var(--ink); font-family: var(--text); font-size: 12px; font-weight: 600; paint-order: stroke; stroke: #fffdf9; stroke-width: 3px; stroke-linejoin: round; }
+.zones-map .map-city--foreign text { font-weight: 400; font-style: italic; }
+
+@media (min-width: 1024px) {
+  .zones-layout { grid-template-columns: 1.1fr .9fr; gap: var(--space-8); }
+  .map-card { position: sticky; top: calc(var(--header-height) + 1.5rem); }
+}

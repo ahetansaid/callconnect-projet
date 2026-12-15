@@ -1,0 +1,17 @@
+/* Point d'entrée : Vite regroupe ces imports dans une seule feuille minifiée. */
+@import "./base.css";
+@import "./layout.css";
+@import "./components/button.css";
+@import "./components/header.css";
+@import "./components/hero.css";
+@import "./components/stats.css";
+@import "./components/services.css";
+@import "./components/simulator.css";
+@import "./components/fleet.css";
+@import "./components/process.css";
+@import "./components/zones.css";
+@import "./components/testimonials.css";
+@import "./components/faq.css";
+@import "./components/contact.css";
+@import "./components/footer.css";
+@import "./components/mobile-bar.css";

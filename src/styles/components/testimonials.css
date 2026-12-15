@@ -1,0 +1,15 @@
+.sample-note { display: inline-flex; gap: .5rem; color: var(--error-light); font-weight: 600; } /* 5,5:1 sur pierre */
+.sample-note { align-items: center; }
+.sample-note::before { width: 1.125em; height: 1.125em; flex: none; content: ""; background: currentColor; -webkit-mask: var(--icon-info) center / contain no-repeat; mask: var(--icon-info) center / contain no-repeat; }
+.testimonials-list { display: grid; gap: var(--space-3); }
+.testimonial { display: grid; gap: var(--space-3); align-content: space-between; border-top: 1px solid var(--ink); padding-top: var(--space-3); }
+.testimonial blockquote p { font-family: var(--display); font-size: 1.5rem; font-weight: 600; line-height: 1.25; }
+.testimonial blockquote p::before { content: "« "; }
+.testimonial blockquote p::after { content: " »"; }
+.testimonial figcaption { color: var(--muted); }
+.testimonial figcaption strong { display: block; color: var(--ink); font-weight: 600; }
+
+@media (min-width: 768px) {
+  .testimonials-list { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+  .testimonial:nth-child(2) { margin-top: var(--space-5); }
+}

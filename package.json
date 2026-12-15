@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test:simulator": "node src/simulator/pricing-engine.test.js"
+    "test:simulator": "node src/simulator/pricing-engine.test.js",
+    "geo": "node tools/build-geo.mjs"
   },
   "dependencies": {
     "three": "^0.180.0"

@@ -1,0 +1,16 @@
+.site-footer { color: var(--on-ink); background: var(--ink-deep); }
+.footer-main { display: grid; gap: var(--space-4); padding-block: var(--space-6) var(--space-4); border-bottom: 1px solid var(--line-dark); }
+.footer-brand { display: grid; gap: var(--space-2); align-content: start; }
+.footer-brand p, .footer-contact p { color: var(--on-ink-muted); }
+.site-footer h2 { margin-bottom: var(--space-1); color: var(--signal-light); font-family: var(--text); font-size: .875rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.footer-nav ul { display: grid; margin: 0; list-style: none; }
+.footer-nav a, .footer-contact a { display: inline-flex; min-height: var(--target); align-items: center; text-decoration: none; }
+.footer-nav a:hover, .footer-contact a:hover { text-decoration: underline; }
+.footer-contact { display: grid; gap: var(--space-1); align-content: start; }
+.footer-contact a { color: var(--on-ink); }
+.footer-bottom { display: grid; gap: .5rem; padding-block: var(--space-3); color: var(--on-ink-muted); font-size: .9375rem; }
+
+@media (min-width: 768px) {
+  .footer-main { grid-template-columns: 1.4fr 1fr 1fr; }
+  .footer-bottom { grid-template-columns: 1fr auto; }
+}

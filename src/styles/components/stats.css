@@ -1,0 +1,12 @@
+.stats { color: var(--on-ink); background: var(--road); }
+.stats__list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-2); padding-block: var(--space-4); }
+.stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .25rem; }
+.stat dd { font-family: var(--display); font-size: 2.25rem; font-weight: 700; line-height: 1; }
+.stat dt { max-width: 16rem; color: #e3ebe5; font-size: 1rem; line-height: 1.4; } /* 4,93:1 sur vert route */
+
+@media (min-width: 768px) {
+  .stats__list { grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .stat { padding-inline: var(--space-3); border-left: 1px solid rgb(244 239 230 / 28%); }
+  .stat:first-child { padding-left: 0; border-left: 0; }
+  .stat dd { font-size: 2.75rem; }
+}

@@ -1,37 +1,58 @@
 # Turbo Transport
 
-Site vitrine One Page pour le transport routier de marchandises au Bénin, avec estimation de trajet et prise de contact.
-Projet de démonstration ; les coordonnées, chiffres et témoignages sont fictifs et à valider avant publication.
+Site vitrine One Page d’un transporteur routier de marchandises basé à Cotonou : présentation, simulateur de prix par trajet, demande de devis.
+Projet de démonstration : coordonnées, chiffres et témoignages sont fictifs et à valider avant publication.
+En ligne : https://turbo-transport-ten.vercel.app/
 
-## Stack
+## Stack et choix techniques
 
-- Vite et JavaScript natif : build statique rapide, modules séparés par responsabilité.
-- Three.js : scène low-poly chargée après le rendu initial ; l’image SVG reste disponible en repli.
-- Vercel : hébergement statique, CDN et déploiement depuis le dépôt GitHub.
+- **Vite + JavaScript natif** : sortie statique, aucun framework à configurer, JS initial ≈ 14 Ko gzip (frontières de la mini-carte comprises), CSS intégré au HTML.
+- **Rendu des contenus au build** : un petit plugin Vite (`vite.config.js`) remplace les jetons `{{ nom }}` d’`index.html` par les gabarits de `src/scripts/templates.js`, générés depuis `src/data/`. Le HTML livré contient tout le contenu (SEO, lisible sans JS, pas de décalage de mise en page) et aucune donnée métier n’est écrite en dur dans la page. Un jeton inconnu fait échouer le build.
+- **Three.js en import dynamique** : camion et route en primitives. L’illustration SVG s’affiche d’abord ; la bibliothèque n’est téléchargée qu’à la première interaction (défilement, souris, toucher, clavier) et seulement si l’appareil s’y prête : GPU matériel (pas de rendu logiciel SwiftShader/llvmpipe), ≥ 3 cœurs, pas de mouvement réduit, d’économie de données ni de connexion 2G.
+- **Carte réelle du Bénin** : frontières et 12 départements (geoBoundaries), pays voisins et fleuve Niger (Natural Earth), tous en domaine public. `npm run geo` retélécharge et simplifie les tracés dans `src/data/geo.js`.
+- **Vercel** : hébergement statique, CDN, déploiement à chaque `git push`, en-têtes de sécurité dans `vercel.json`.
+- **Polices auto-hébergées** (Barlow Condensed 600/700, Source Sans 3 variable) : aucune requête tierce, CSP stricte possible.
 
-## Démarrer
+## Commandes
 
 ```sh
 npm install
-npm run dev
-npm run build
-npm run preview
-npm run test:simulator
+npm run dev             # http://localhost:5173
+npm run build           # dist/
+npm run preview         # teste le build
+npm run test:simulator  # 14 scénarios du moteur de calcul (Node, sans dépendance)
+npm run geo             # régénère src/data/geo.js (frontières), accès réseau requis
 ```
 
 ## Organisation
 
-- `src/data/` : coordonnées, services, villes, distances, flotte et tarifs.
-- `src/simulator/` : moteur pur, interface, orchestration et tests Node.
-- `src/scripts/` : rendu des contenus, navigation, formulaire et apparitions au scroll.
-- `src/three/` : camion et route 3D, import différé.
-- `src/styles/base.css` : palette, mise en page, composants et responsive.
-- `public/` : icône, plan du site, règles robots, illustrations et page 404.
+- `src/data/` : entreprise et chiffres (`company.js`), villes et distances (`distances.js`), frontières générées (`geo.js`), véhicules et tarifs (`pricing.js`), services, FAQ, témoignages.
+- `src/simulator/` : `pricing-engine.js` (calcul pur, testable), `ui.js` (DOM), `simulator.js` (orchestration), `summary.js` (récapitulatif envoyé au formulaire).
+- `src/scripts/` : gabarits de build, cartes SVG générées, navigation, formulaire, apparitions au scroll.
+- `src/three/` : `scene.js`, `truck.js`, `road.js`.
+- `src/styles/` : `base.css` (tokens, polices, focus), `layout.css`, un fichier par composant dans `components/`.
+- `public/` : polices, favicon, image Open Graph, robots, sitemap, page 404.
+- `tools/build-geo.mjs` : génération des frontières (téléchargement, simplification Douglas-Peucker, découpe à l’emprise).
 
-Modifiez les informations commerciales dans `src/data/company.js`, les tarifs dans `src/data/pricing.js`, et les distances dans `src/data/distances.js`. Les distances sont approximatives et doivent être validées avant tout devis ferme.
+## Modifier sans toucher à la logique
 
-Le formulaire prépare un courriel avec `mailto:` ; aucun message n’est envoyé ni stocké côté serveur. Les témoignages d’exemple sont fictifs. L’illustration photographique du hero provient de [Pexels — camion sur une route en Afrique](https://www.pexels.com/photo/wide-load-truck-on-open-highway-in-africa-36298868/).
+| Je veux changer… | Fichier |
+|---|---|
+| Téléphone, e-mail, adresse, horaires, chiffres clés | `src/data/company.js` |
+| Tarifs, véhicules, coefficients, options | `src/data/pricing.js` |
+| Villes et distances (passage par Cotonou si pas de liaison directe) | `src/data/distances.js` |
+| Prestations, FAQ, témoignages | `src/data/services.js`, `faq.js`, `testimonials.js` |
+| Titre, description, Open Graph | `<head>` d’`index.html` |
 
-## Déploiement
+Le JSON-LD (MovingCompany, Service, FAQPage), la carte des zones, le tableau de flotte et l’exemple de trajet du hero sont régénérés depuis ces fichiers à chaque build.
 
-Vercel utilise `npm run build` et le dossier `dist`. Après connexion du projet, un `git push` sur la branche principale déclenche le déploiement. La configuration des domaines et les coordonnées de contact restent à valider avant diffusion.
+## Accessibilité et performance
+
+- Référentiel visé : WCAG 2.2 AA. Contrastes mesurés et notés dans `base.css`, focus visible 3 px, cibles ≥ 44 px, lien d’évitement, champs obligatoires signalés en texte, erreurs liées aux champs avec récapitulatif `role="alert"`, résultat du simulateur en `aria-live`, `prefers-reduced-motion` respecté (3D remplacée par l’image, animations coupées).
+- Sécurité : CSP `script-src 'self'`, `frame-ancestors 'none'` + `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`. Le formulaire ne stocke rien : il ouvre un e-mail ou WhatsApp prérempli (champ piège anti-robots).
+
+## Limites connues
+
+1. Distances routières approximatives : à valider avant tout devis ferme.
+2. Pas d’envoi serveur du formulaire (hors périmètre) : un back-end avec limitation de débit serait la suite logique.
+3. Mentions légales et RCCM à compléter avant mise en service.

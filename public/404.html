@@ -3,24 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#14202b" />
-    <title>Page introuvable — Turbo Transport</title>
+    <title>Page introuvable | Turbo Transport</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <style>
+      @font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("/fonts/barlow-condensed-700.woff2") format("woff2"); }
+      @font-face { font-family: "Source Sans 3"; font-weight: 400 600; font-display: swap; src: url("/fonts/source-sans-3-latin.woff2") format("woff2"); }
       * { box-sizing: border-box; }
-      body { display: grid; min-height: 100vh; place-items: center; margin: 0; padding: 2rem; color: #f4efe6; background: #14202b; font-family: Arial, sans-serif; }
+      body { display: grid; min-height: 100vh; place-items: center; margin: 0; padding: 2rem; color: #f4efe6; background: #14202b; font: 1.0625rem/1.6 "Source Sans 3", "Segoe UI", sans-serif; }
       main { max-width: 38rem; }
-      p { color: #c4ccca; line-height: 1.6; }
-      h1 { margin: 0; color: #ef9863; font-size: clamp(4rem, 15vw, 8rem); line-height: .9; }
-      a { display: inline-flex; min-height: 3rem; align-items: center; margin-top: 1rem; padding: .7rem 1rem; color: #fff; background: #e8590c; font-weight: 700; text-decoration: none; }
-      a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      .eyebrow { color: #f59b66; font-size: .875rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+      h1 { margin: .5rem 0 1rem; font: 700 clamp(2.5rem, 8vw, 4.5rem)/1 "Barlow Condensed", "Arial Narrow", sans-serif; }
+      p { color: #c9d0ce; }
+      a { display: inline-flex; min-height: 3rem; align-items: center; margin-top: 1rem; padding: .625rem 1.25rem; color: #14202b; background: #e8590c; font-weight: 600; text-decoration: none; }
+      a:hover { background: #f07a35; }
+      a:focus-visible { outline: 3px solid #f59b66; outline-offset: 3px; }
     </style>
   </head>
   <body>
     <main>
-      <p>Turbo Transport · Cotonou</p>
-      <h1>404</h1>
-      <p>Cette adresse ne correspond à aucune étape de votre trajet.</p>
+      <p class="eyebrow">Erreur 404 · Turbo Transport</p>
+      <h1>Cette adresse ne mène nulle part.</h1>
+      <p>La page demandée n’existe pas ou a été déplacée. Le simulateur de trajet et le formulaire de devis sont sur la page d’accueil.</p>
       <a href="/">Revenir à l’accueil</a>
     </main>
   </body>

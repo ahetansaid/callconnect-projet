@@ -1,5 +1,7 @@
+// Orchestration : lit le formulaire, appelle le moteur, délègue l'affichage à ui.js.
 import { calculateEstimate } from './pricing-engine.js';
-import { clearFieldErrors, showEstimate, showFieldError } from './ui.js';
+import { quoteSummary, specificQuoteSummary } from './summary.js';
+import { clearFieldErrors, revealEstimate, showEstimate, showFieldError } from './ui.js';
 
 function readInput(form) {
   const data = new FormData(form);
@@ -17,35 +19,54 @@ function readInput(form) {
   };
 }
 
+function requestQuote(text) {
+  window.dispatchEvent(new CustomEvent('quote:prefill', { detail: text }));
+}
+
 export function initSimulator() {
   const form = document.querySelector('#simulator-form');
-  const origin = form.elements.namedItem('origin');
-  const destination = form.elements.namedItem('destination');
-  const vehicle = form.elements.namedItem('vehicle');
+  if (!form) return;
+  const { origin, destination, vehicle } = form.elements;
+  let lastResult = null;
+
+  function estimate({ reveal = true } = {}) {
+    clearFieldErrors();
+    lastResult = calculateEstimate(readInput(form));
+    showEstimate(lastResult);
+    if (lastResult.ok) {
+      if (reveal) revealEstimate();
+    } else {
+      showFieldError(lastResult.field, lastResult.error);
+    }
+  }
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    clearFieldErrors();
-    const result = calculateEstimate(readInput(form));
-    showEstimate(result);
-    if (!result.ok) showFieldError(result.field, result.error);
+    estimate();
+  });
+
+  // Une fois un premier résultat affiché, il suit les changements de champs.
+  form.addEventListener('change', (event) => {
+    if (!lastResult?.ok || event.target.name === 'weight') return;
+    estimate({ reveal: false });
   });
 
   document.querySelector('#swap-route').addEventListener('click', () => {
     [origin.value, destination.value] = [destination.value, origin.value];
+    if (lastResult?.ok) estimate({ reveal: false });
   });
 
   document.querySelector('#estimate-result').addEventListener('click', (event) => {
-    const suggestion = event.target.closest('[data-suggest-vehicle]');
-    if (suggestion) {
-      vehicle.value = suggestion.dataset.suggestVehicle;
-      form.requestSubmit();
-      return;
+    const button = event.target.closest('[data-action]');
+    if (!button) return;
+    const { action } = button.dataset;
+    if (action === 'use-vehicle') {
+      vehicle.value = button.dataset.vehicle;
+      estimate();
+    } else if (action === 'request-quote' && lastResult?.ok) {
+      requestQuote(quoteSummary(lastResult));
+    } else if (action === 'specific-quote' && lastResult?.specificQuote) {
+      requestQuote(specificQuoteSummary(lastResult));
     }
-
-    const request = event.target.closest('.estimate-request');
-    if (!request) return;
-    const summary = decodeURIComponent(request.dataset.summary);
-    window.dispatchEvent(new CustomEvent('quote:prefill', { detail: summary }));
   });
 }

@@ -1,0 +1,17 @@
+/* Barre d'appel à l'action fixe sur mobile, masquée quand la section contact est visible. */
+.mobile-quote {
+  position: fixed; z-index: 40; right: .75rem; bottom: .75rem; left: .75rem;
+  display: flex; min-height: 3.25rem; align-items: center; justify-content: center;
+  border: 2px solid var(--ink); border-radius: var(--radius-card);
+  color: var(--ink); background: var(--signal);
+  font-weight: 600; font-size: 1.0625rem; text-decoration: none;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 25%);
+  transition: transform var(--duration) ease, opacity var(--duration) ease;
+}
+.mobile-quote.is-hidden { opacity: 0; pointer-events: none; transform: translateY(150%); }
+body { padding-bottom: 4.5rem; }
+
+@media (min-width: 1024px) {
+  .mobile-quote { display: none; }
+  body { padding-bottom: 0; }
+}

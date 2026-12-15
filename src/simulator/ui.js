@@ -1,66 +1,92 @@
-import { cities } from '../data/distances.js';
+// Affichage du simulateur : DOM uniquement, aucune règle de calcul ici.
 import { company } from '../data/company.js';
+import { escapeHtml, formatMoney, formatNumber } from '../scripts/format.js';
+import { routeMapTemplate } from '../scripts/map-templates.js';
 
-const money = (amount) => `${Math.round(amount).toLocaleString('fr-FR')} FCFA`;
+const FIELD_CONTROLS = {
+  route: '#origin',
+  weight: '#weight',
+  vehicle: '#vehicle',
+  goods: 'input[name="goodsType"]',
+};
+
+function transportDetail({ baseFee, distanceKm, perKm, coefficient, vehicleCount }) {
+  return `(forfait ${formatNumber(baseFee)} + ${distanceKm} km × ${formatNumber(perKm)}) × coefficient ${formatNumber(coefficient)} × ${vehicleCount} véhicule${vehicleCount > 1 ? 's' : ''}, arrondi`;
+}
+
+function resultTemplate(result) {
+  const rows = result.lines.map(({ label, amount, formula }) => `
+      <tr><th scope="row">${escapeHtml(label)}${formula ? `<small>${transportDetail(formula)}</small>` : ''}</th><td>${formatMoney(amount)}</td></tr>`).join('');
+  const notes = result.warnings.map((warning) => `<li>${escapeHtml(warning)}</li>`).join('');
+  return `
+    <div class="estimate-head">
+      <div>
+        <p class="estimate-card__label">Votre estimation</p>
+        <h3>${escapeHtml(result.origin.name)} → ${escapeHtml(result.destination.name)}</h3>
+        <p class="estimate-range">${formatMoney(result.min)} à ${formatMoney(result.max)}<small>fourchette indicative (±10&nbsp;%)</small></p>
+      </div>
+      ${routeMapTemplate(result.stops)}
+    </div>
+    <dl class="estimate-facts">
+      <div><dt>Distance</dt><dd>${result.distanceKm}&nbsp;km</dd></div>
+      <div><dt>Véhicules</dt><dd>${escapeHtml(result.vehicle.label)} × ${result.vehicleCount}</dd></div>
+      <div><dt>Délai estimé</dt><dd>${result.estimatedDays}&nbsp;jours</dd></div>
+    </dl>
+    <table class="estimate-lines">
+      <caption>Détail du calcul</caption>
+      <tbody>${rows}
+      </tbody>
+      <tfoot><tr><th scope="row">Total calculé</th><td>${formatMoney(result.total)}</td></tr></tfoot>
+    </table>
+    ${notes ? `<ul class="estimate-notes">${notes}</ul>` : ''}
+    <div class="estimate-actions">
+      <button class="button" type="button" data-action="request-quote">Demander ce devis</button>
+      <a class="button button--outline" href="tel:${company.phoneLink}">Appeler</a>
+    </div>`;
+}
+
+function errorTemplate(result) {
+  let action = '';
+  if (result.suggestion) {
+    action = `<button class="button" type="button" data-action="use-vehicle" data-vehicle="${escapeHtml(result.suggestion.id)}">Choisir le ${escapeHtml(result.suggestion.label.toLowerCase())}</button>`;
+  } else if (result.specificQuote) {
+    action = '<button class="button" type="button" data-action="specific-quote">Demander un devis spécifique</button>';
+  }
+  return `
+    <div class="estimate-error">
+      <p class="estimate-card__label">À corriger</p>
+      <p class="estimate-error__title">${escapeHtml(result.error)}</p>
+      ${action}
+    </div>`;
+}
 
 export function showEstimate(result) {
   const empty = document.querySelector('#estimate-empty');
   const output = document.querySelector('#estimate-result');
   empty.hidden = true;
   output.hidden = false;
+  output.innerHTML = result.ok ? resultTemplate(result) : errorTemplate(result);
+}
 
-  if (!result.ok) {
-    const suggestion = result.suggestion
-      ? `<button class="button button--outline" type="button" data-suggest-vehicle="${result.suggestion.id}">Choisir ${result.suggestion.label}</button>`
-      : '';
-    output.innerHTML = `
-      <p class="estimate-card__label">À vérifier</p>
-      <h3>${result.error}</h3>
-      ${suggestion}
-    `;
-    return;
-  }
-
-  const cityNames = new Map(cities.map(({ id, name }) => [id, name]));
-  const summary = `${result.origin.name} → ${result.destination.name}\n${result.weight} t de ${result.goods.label}\n${result.vehicle.label} × ${result.vehicleCount}\nEstimation : ${money(result.min)} à ${money(result.max)}\nDistance indicative : ${result.distanceKm} km · Délai estimé : ${result.estimatedDays} jour(s)`;
-  output.innerHTML = `
-    <p class="estimate-card__label">Votre estimation</p>
-    <h3>${cityNames.get(result.origin.id)} → ${cityNames.get(result.destination.id)}</h3>
-    <p class="estimate-range">${money(result.min)} – ${money(result.max)}<small>fourchette indicative · ${money(result.total)} au calcul</small></p>
-    <div class="estimate-facts">
-      <span>${result.distanceKm} km</span><span>${result.vehicle.label} × ${result.vehicleCount}</span><span>${result.estimatedDays} jour(s) estimé(s)</span>
-    </div>
-    <div class="estimate-lines">${result.lines.map(({ label, amount }) => `
-      <div class="estimate-line"><span>${label}</span><strong>${money(amount)}</strong></div>
-    `).join('')}</div>
-    <div class="estimate-total"><span>Total calculé</span><strong>${money(result.total)}</strong></div>
-    <div class="estimate-actions">
-      <a class="button estimate-request" href="#contact" data-summary="${encodeURIComponent(summary)}">Demander ce devis ↗</a>
-      <a class="button button--outline" href="tel:${company.phoneLink}">Appeler</a>
-    </div>
-    <p class="estimate-disclaimer estimate-disclaimer--card">${result.warnings[0]}</p>
-  `;
+// Sur mobile, la carte résultat est sous le formulaire : on l'amène à l'écran.
+export function revealEstimate() {
+  const card = document.querySelector('#estimate');
+  const { top, bottom } = card.getBoundingClientRect();
+  if (top >= 0 && bottom <= window.innerHeight) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
 }
 
 export function showFieldError(field, message) {
   const error = document.querySelector(`#${field}-error`);
   if (error) error.textContent = message;
-  const control = document.querySelector(field === 'route'
-    ? '#origin'
-    : field === 'goods'
-      ? 'input[name="goodsType"]'
-      : `#${field}`);
-  if (control) {
-    control.setAttribute('aria-invalid', 'true');
-    control.setAttribute('aria-describedby', `${field}-error`);
-    control.focus();
-  }
+  const control = document.querySelector(FIELD_CONTROLS[field]);
+  if (!control) return;
+  control.setAttribute('aria-invalid', 'true');
+  control.focus();
 }
 
 export function clearFieldErrors() {
   document.querySelectorAll('.simulator-form .field-error').forEach((error) => { error.textContent = ''; });
-  document.querySelectorAll('.simulator-form [aria-invalid="true"]').forEach((field) => {
-    field.removeAttribute('aria-invalid');
-    field.removeAttribute('aria-describedby');
-  });
+  document.querySelectorAll('.simulator-form [aria-invalid]').forEach((control) => control.removeAttribute('aria-invalid'));
 }

@@ -1,0 +1,47 @@
+/* Mise en page mobile-first. Points de rupture : 480, 768, 1024, 1280 px. */
+.container { width: min(100% - 2.5rem, 75rem); margin-inline: auto; }
+
+.section { padding-block: var(--space-8); }
+.section--sand { background: var(--sand); }
+.section--stone { background: var(--stone); }
+.section--ink { color: var(--on-ink); background: var(--ink); }
+
+.section-heading { display: grid; gap: var(--space-2); margin-bottom: var(--space-5); }
+.section-heading > p { color: var(--muted); font-size: 1.125rem; }
+.section-heading--light > p { color: var(--on-ink-muted); }
+.section-heading h2 { max-width: 20ch; }
+
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: absolute; z-index: 100; top: .5rem; left: .5rem;
+  padding: .75rem 1rem;
+  color: var(--ink); background: var(--signal);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+.inline-link { color: var(--signal-light); font-weight: 600; }
+
+/* Apparition au scroll : uniquement si le JS l'active (classe posée par reveal.js). */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); transition-delay: calc(var(--reveal-index, 0) * 90ms); }
+  .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@media (min-width: 768px) {
+  .container { width: min(100% - 4rem, 75rem); }
+  .section { padding-block: var(--space-10); }
+  .section-heading { margin-bottom: var(--space-6); }
+}
+@media (min-width: 1280px) {
+  .section { padding-block: 7rem; }
+}

@@ -1,0 +1,19 @@
+/* Accordéon natif details/summary : clavier et lecteurs d'écran sans JavaScript. */
+.faq-layout { display: grid; gap: var(--space-4); align-items: start; }
+.faq-list { border-top: 1px solid var(--line-dark); }
+.faq-list details { border-bottom: 1px solid var(--line-dark); }
+.faq-list summary {
+  position: relative; display: flex; min-height: 3.5rem; align-items: center;
+  padding: .875rem 2.75rem .875rem 0;
+  font-size: 1.125rem; font-weight: 600; line-height: 1.4;
+  cursor: pointer; list-style: none;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { position: absolute; top: 50%; right: .25rem; width: 1.5rem; height: 1.5rem; margin-top: -.75rem; color: var(--signal-light); content: ""; background: currentColor; -webkit-mask: var(--icon-plus) center / contain no-repeat; mask: var(--icon-plus) center / contain no-repeat; transition: transform var(--duration) var(--ease-out); }
+.faq-list details[open] summary::after { transform: rotate(45deg); }
+.faq-list summary:hover { color: var(--signal-light); }
+.faq-list details p { padding: 0 2.75rem var(--space-3) 0; color: var(--on-ink-muted); }
+
+@media (min-width: 1024px) {
+  .faq-layout { grid-template-columns: .8fr 1.2fr; gap: var(--space-8); }
+}
